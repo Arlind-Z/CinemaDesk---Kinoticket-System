@@ -9,6 +9,7 @@ assert find_movie(movies, "V999") is None
 
 print("Test für Filmsuche bestanden.")
 
+
 cart = []
 
 add_to_cart(cart, "V001", "S", 2)
@@ -18,6 +19,7 @@ assert cart == [
 ]
 
 print("Test für das Hinzufügen bestanden.")
+
 
 movie = {"id": "V001", "capacity": 50, "sold": 20}
 

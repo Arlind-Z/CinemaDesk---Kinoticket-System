@@ -164,9 +164,9 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 ---
 
-#### US-08: Save the invoice as a file
+#### US-08: Gruppenrabatt ab 5 Tickets
 
-**As an** owner, **I want** each completed order to be saved as a numbered invoice file, **so that** I have a permanent record of all sales.
+**Als** Gruppe **möchte ich** ab einer Buchung von mindestens 5 Tickets automatisch einen Rabatt von 10 % auf die Zwischensumme erhalten, **um** von Gruppenkonditionen zu profitieren.
 
 **Acceptance criteria**
 - An invoice file is created automatically for every order that contains at least one pizza.

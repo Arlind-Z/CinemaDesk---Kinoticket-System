@@ -126,6 +126,24 @@ def remove_from_cart(cart):
         print("Position entfernt.")
         return
 
+def book_tickets(movies, cart):
+    """Führt die Ticketauswahl durch und ergänzt den Warenkorb."""
+    show_movies(movies, cart)
+    selected_movie = select_movie(movies)
+
+    if selected_movie is None:
+        return
+
+    available_seats = get_available_seats(selected_movie, cart)
+    quantity = select_quantity(available_seats)
+
+    if quantity is None:
+        return
+
+    category = select_category()
+    add_to_cart(cart, selected_movie["id"], category, quantity)
+    print("Position zum Warenkorb hinzugefügt.")
+
 if __name__ == "__main__":
     example_movies = [
         {
@@ -151,23 +169,6 @@ if __name__ == "__main__":
      ]
 
     cart = []
-    
-    show_movies(example_movies, cart)
-    selected_movie = select_movie(example_movies)
-   
-    if selected_movie is not None:
-       print(f"Ausgewählt: {selected_movie['title']}")
-       available_seats = get_available_seats(selected_movie, cart)
-       quantity = select_quantity(available_seats)
 
-       if quantity is not None:
-           category = select_category()
-           add_to_cart(cart, selected_movie["id"], category, quantity)
-           print("Position zum Warenkorb hinzugefügt.")
-           show_cart(cart, example_movies)
-           remaining_seats = get_available_seats(selected_movie, cart)
-           print(f"Noch buchbar: {remaining_seats}")
-           remove_from_cart(cart)
-           show_cart(cart, example_movies)
-           remaining_seats = get_available_seats(selected_movie, cart)
-           print(f"Nach dem Entfernen buchbar: {remaining_seats}")
+    book_tickets(example_movies, cart)
+    show_cart(cart, example_movies)

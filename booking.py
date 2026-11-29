@@ -105,6 +105,27 @@ def show_cart(cart, movies):
             f"Anzahl: {item['quantity']}"
         )
 
+def remove_from_cart(cart):
+    """Entfernt eine Warenkorbposition anhand ihrer Positionsnummer"""
+    if not cart:
+        print("Der Warenkorb ist leer.")
+        return
+
+    while True:
+        try: 
+            position = int(input("Positionsnummer zum Entfernen: "))
+        except ValueError:
+            print("Bitte eine ganze Zahl eingeben.")
+            continue
+
+        if position < 1 or position > len(cart):
+            print("Ungültige Positionsnummer.")
+            continue
+
+        cart.pop(position - 1)
+        print("Position entfernt.")
+        return
+
 if __name__ == "__main__":
     example_movies = [
         {
@@ -130,7 +151,7 @@ if __name__ == "__main__":
      ]
 
     cart = []
-
+    
     show_movies(example_movies, cart)
     selected_movie = select_movie(example_movies)
    
@@ -146,3 +167,7 @@ if __name__ == "__main__":
            show_cart(cart, example_movies)
            remaining_seats = get_available_seats(selected_movie, cart)
            print(f"Noch buchbar: {remaining_seats}")
+           remove_from_cart(cart)
+           show_cart(cart, example_movies)
+           remaining_seats = get_available_seats(selected_movie, cart)
+           print(f"Nach dem Entfernen buchbar: {remaining_seats}")

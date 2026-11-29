@@ -87,3 +87,77 @@ def calculate_group_discount(cart):
             discount = discount + show_discount
     discount = round(discount, 2)
     return discount
+
+
+# ---------- User Story 3: Promo-Code ----------
+
+PROMO_DISCOUNT = 0.10
+PROMO_FILE = "promo_codes.txt"
+
+
+def load_promo_codes(filename):
+    """Return a list of all promo codes from the file."""
+    codes = []
+    try:
+        with open(filename, "r", encoding="utf-8") as infile:
+            for line in infile:
+                code = line.rstrip("\n")
+                code = code.strip()
+                code = code.upper()
+                if code != "":
+                    codes.append(code)
+    except FileNotFoundError:
+        codes = []
+    return codes
+
+
+def is_valid_promo_code(code, valid_codes):
+    """Return True if the code is in the list of valid codes."""
+    cleaned_code = code.strip()
+    cleaned_code = cleaned_code.upper()
+    is_valid = cleaned_code in valid_codes
+    return is_valid
+
+
+def calculate_promo_discount(amount):
+    """Return the promo discount (10 %) for an amount in CHF."""
+    discount = amount * PROMO_DISCOUNT
+    discount = round(discount, 2)
+    return discount
+
+
+def ask_promo_code(valid_codes):
+    """Ask for a promo code until valid or empty. Return the code."""
+    code = input("Promo-Code (Enter = kein Code): ")
+    code = code.strip()
+    code = code.upper()
+    while code != "" and code not in valid_codes:
+        print("Ungueltiger Promo-Code. Bitte erneut eingeben.")
+        code = input("Promo-Code (Enter = kein Code): ")
+        code = code.strip()
+        code = code.upper()
+    return code
+
+
+# ---------- Zusammenfassung Quittung (export.py) ----------
+
+def calculate_order_summary(cart, promo_code):
+    """Return a dictionary with all amounts of the order in CHF."""
+    subtotal = calculate_subtotal(cart)
+    group_discount = calculate_group_discount(cart)
+    amount_after_group = round(subtotal - group_discount, 2)
+
+    promo_discount = 0.0
+    if promo_code != "":
+        promo_discount = calculate_promo_discount(amount_after_group)
+
+    total = round(amount_after_group - promo_discount, 2)
+
+    summary = {
+        "subtotal": subtotal,
+        "group_discount": group_discount,
+        "promo_code": promo_code,
+        "promo_discount": promo_discount,
+        "total": total,
+    }
+    return summary

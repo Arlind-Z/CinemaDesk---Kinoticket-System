@@ -50,3 +50,32 @@ assert pricing.calculate_subtotal([]) == 0.00
 assert pricing.calculate_group_discount([]) == 0.00
 
 print("Tests User Story 2 bestanden.")
+
+# ---------- User Story 3: Promo-Code ----------
+
+with open("test_promo_codes.txt", "w", encoding="utf-8") as outfile:
+    outfile.write("KINO10\n")
+    outfile.write("\n")
+    outfile.write("  winter10  \n")
+
+codes = pricing.load_promo_codes("test_promo_codes.txt")
+assert codes == ["KINO10", "WINTER10"]
+assert pricing.load_promo_codes("gibt_es_nicht.txt") == []
+
+assert pricing.is_valid_promo_code("kino10", codes)
+assert pricing.is_valid_promo_code(" KINO10 ", codes)
+assert not pricing.is_valid_promo_code("FALSCH", codes)
+
+assert pricing.calculate_promo_discount(56.70) == 5.67
+
+summary = pricing.calculate_order_summary(cart_five_children, "KINO10")
+assert summary["subtotal"] == 63.00
+assert summary["group_discount"] == 6.30
+assert summary["promo_discount"] == 5.67
+assert summary["total"] == 51.03
+
+summary = pricing.calculate_order_summary(cart_five_children, "")
+assert summary["promo_discount"] == 0.00
+assert summary["total"] == 56.70
+
+print("Tests User Story 3 bestanden.")

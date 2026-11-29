@@ -146,17 +146,21 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 ---
 
-#### US-07: See an order summary
+#### US-07: Preis pro Ticket berechnen
 
-**As a** customer, **I want** to see a summary of my complete order before the invoice is created, **so that** I can check that everything is correct.
+**Als** Kunde **möchte ich** automatische Nachlässe nach Kategorie (Kind: −30 %, Student: −15 %) sowie einen Aufpreis für 3D-Vorstellungen (+ CHF 3.00) erhalten, **um** den tarifgerechten Endpreis pro Ticket zu bezahlen.
 
-**Acceptance criteria**
-- The summary is shown after the staff member enters `done`.
-- The summary starts with the heading `--- ORDER SUMMARY ---`.
-- It lists every ordered item with quantity, name, size, and item total, e.g., `2x Margherita (Medium) - CHF 25.00`.
-- It lists every applied discount (see US-06).
-- It ends with the final amount in the format `TOTAL: CHF <amount>` with two decimal places.
-- *Given* the staff member enters `done` without having added any pizza, *when* the order is finished, *then* the message `⚠️ No pizzas selected.` is displayed, no summary and no invoice are created, and the main menu is shown again.
+**Akzeptanzkriterien** (Basispreis CHF 15.00)
+- Zuerst wird der 3D-Aufpreis addiert, danach der Kategorienrabatt abgezogen.
+- Der Ticketpreis wird auf zwei Dezimalstellen gerundet.
+
+| Kategorie | 2D | 3D |
+|---|---:|---:|
+| Erwachsener | CHF 15.00 | CHF 18.00 |
+| Kind | CHF 10.50 | CHF 12.60 |
+| Student | CHF 12.75 | CHF 15.30 |
+
+- *Gegeben* ein Basispreis von CHF 0.00, *wenn* ein Kinderticket berechnet wird, *dann* ist der Preis CHF 0.00.
 
 ---
 

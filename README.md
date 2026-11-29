@@ -179,9 +179,9 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 ---
 
-#### US-09: Exit the application
+#### US-09: Promo-Code einlösen
 
-**As a** staff member, **I want** to close the application via the main menu, **so that** I can end my shift in a controlled way.
+**Als** Kunde **möchte ich** an der Kasse einen Promo-Code eingeben können, der gegen eine externe Datei (`promo_codes.txt`) geprüft und vom Gesamtbetrag abgezogen wird.
 
 **Acceptance criteria**
 - *Given* the main menu is displayed, *when* the staff member enters `3`, *then* the message `Goodbye 👋` is displayed and the program ends.

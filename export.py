@@ -13,8 +13,8 @@ def get_next_booking_number(folder='.'):
     """Ermittelt die nächste Buchungsnummer im Quittungsordenr."""
     nums = []
 
-    for receipt in Path(folder).glob(RECEIPT_PATTERN):
-        number_text = receipt.stem.removeprefix("Receipt ")
+    for receipt_path in Path(folder).glob(RECEIPT_PATTERN):
+        number_text = receipt_path.stem.removeprefix("Receipt ")
         if receipt_path.is_file() and number_text.isdecimal():
             nums.append(int(number_text))
 
@@ -94,14 +94,14 @@ def calculate_daily_report(selected_date, folder="."):
     total_tickets = 0
     total_revenue = 0.0
 
-    for path in Path(folder).glob(Receipt_PATTERN):
+    for receipt_path in Path(folder).glob(RECEIPT_PATTERN):
         # None bedeutet, dass der Wert noch nicht eingelesen wurde.
         purchase_date = None
         ticket_count = None
         purchase_total = None
 
         try:
-            with open(path, "r", encoding="utf-8") as receipt_file:
+            with open(receipt_path, "r", encoding="utf-8") as receipt_file:
                 for line in receipt_file:
                     if line.startswith("Kaufdatum:"):
                         date_text = line.removeprefix("Kaufdatum: ")
@@ -113,7 +113,7 @@ def calculate_daily_report(selected_date, folder="."):
                         total_text = line.removeprefix("Gesamtbetrag: CHF")
                         purchase_total = float(total_text.strip())
         except (OSError, ValueError) as error:
-            print(f"Quittung {path.name} nicht lesbar: {error}")
+            print(f"Quittung {receipt_path.name} nicht lesbar: {error}")
             continue     
                 
         if (

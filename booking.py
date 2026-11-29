@@ -89,6 +89,22 @@ def get_available_seats(movie, cart):
 
     return movie["capacity"] - movie["sold"] - reserved
 
+def show_cart(cart, movies):
+    """Zeigt Warenkorbpositionen mit Positionsnummern an."""
+    if not cart:
+        print("Der Warenkorb ist leer.")
+        return
+
+    print("--- Warenkorb ---")
+    for position, item in enumerate(cart, start=1):
+        movie = find_movie(movies, item["movie_id"])
+        title = movie["title"] if movie is not None else "Unbekannt"
+        print(
+            f"{position}. {item['movie_id']} | {title} | "
+            f"Kategorie: {item['category']} | "
+            f"Anzahl: {item['quantity']}"
+        )
+
 if __name__ == "__main__":
     example_movies = [
         {
@@ -114,6 +130,7 @@ if __name__ == "__main__":
      ]
 
     cart = []
+
     show_movies(example_movies, cart)
     selected_movie = select_movie(example_movies)
    
@@ -126,6 +143,6 @@ if __name__ == "__main__":
            category = select_category()
            add_to_cart(cart, selected_movie["id"], category, quantity)
            print("Position zum Warenkorb hinzugefügt.")
-           print(cart)
+           show_cart(cart, example_movies)
            remaining_seats = get_available_seats(selected_movie, cart)
            print(f"Noch buchbar: {remaining_seats}")

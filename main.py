@@ -3,32 +3,6 @@ import catalog
 import export
 import pricing
 
-# ---------- Uebergabe Warenkorb an pricing.py ----------
-
-CATEGORY_NAMES = {
-    "E": pricing.CATEGORY_ADULT,
-    "S": pricing.CATEGORY_STUDENT,
-    "K": pricing.CATEGORY_CHILD,
-}
-
-
-def create_pricing_cart(cart, movies):
-    """Return the cart in the format that pricing.py needs."""
-    pricing_cart = []
-    for item in cart:
-        for movie in movies:
-            if movie["id"] == item["movie_id"]:
-                pricing_item = {
-                    "show_id": item["movie_id"],
-                    "category": CATEGORY_NAMES[item["category"]],
-                    "quantity": item["quantity"],
-                    "base_price": movie["base_price"],
-                    "movie_format": movie["format"],
-                }
-                pricing_cart.append(pricing_item)
-    return pricing_cart
-
-
 # ---------- Kauf abschliessen ----------
 
 def update_sold_seats(cart, movies):
@@ -45,7 +19,7 @@ def finish_purchase(cart, movies, valid_codes):
         print("Der Warenkorb ist leer.")
         return False
 
-    pricing_cart = create_pricing_cart(cart, movies)
+    pricing_cart = pricing.create_pricing_cart(cart, movies)
     promo_code = pricing.ask_promo_code(valid_codes)
     summary = pricing.calculate_order_summary(pricing_cart, promo_code)
 

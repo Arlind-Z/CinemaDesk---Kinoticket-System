@@ -187,3 +187,16 @@ def create_pricing_cart(cart, movies):
                 }
                 pricing_cart.append(pricing_item)
     return pricing_cart
+
+
+# ---------- Preise fuer die Anzeige (booking.py) ----------
+
+def calculate_category_prices(movie):
+    """Return the ticket prices of one show for E, S and K."""
+    prices = {}
+    for short_name in CATEGORY_NAMES:
+        category = CATEGORY_NAMES[short_name]
+        prices[short_name] = calculate_ticket_price(movie["base_price"],
+                                                    category,
+                                                    movie["format"])
+    return prices

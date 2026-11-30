@@ -114,3 +114,18 @@ assert pricing_cart[1]["movie_format"] == "2D"
 assert pricing.create_pricing_cart([], movies) == []
 
 print("Tests Uebergabe Warenkorb bestanden.")
+
+# ---------- Preise fuer die Anzeige (booking.py) ----------
+
+avatar = {"id": "V001", "title": "Avatar", "hall": 4, "time": "20:00",
+          "format": "3D", "base_price": 18.50, "capacity": 50, "sold": 20}
+prices = pricing.calculate_category_prices(avatar)
+assert prices == {"E": 21.50, "S": 18.27, "K": 15.05}
+
+lion_king = {"id": "V002", "title": "Der Koenig der Loewen", "hall": 1,
+             "time": "18:00", "format": "2D", "base_price": 12.00,
+             "capacity": 50, "sold": 5}
+prices = pricing.calculate_category_prices(lion_king)
+assert prices == {"E": 12.00, "S": 10.20, "K": 8.40}
+
+print("Tests Preise fuer die Anzeige bestanden.")

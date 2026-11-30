@@ -1,4 +1,5 @@
 from datetime import date
+from tempfile import TemporaryDirectory
 
 from export import calculate_daily_report, format_chf
 from export import get_next_booking_number, save_receipt
@@ -21,13 +22,14 @@ cart = [
 ]
 
 summary = {"total": 36.00}
-booking_number = get_next_booking_number()
-filename = save_receipt(booking_number, cart, summary)
+with TemporaryDirectory() as test_folder:
+    booking_number = get_next_booking_number(folder=test_folder)
+    filename = save_receipt(booking_number, cart, summary, folder=test_folder)
 
-if filename is not None:
-    print(f"Quittung erfolgreich gespeichert: {filename}")
+    if filename is not None:
+        print(f"Quittung erfolgreich gespeichert: {filename}")
 
-    today = date.today().isoformat()
-    tickets, revenue = calculate_daily_report(today)
-    print(f"Tickets heute: {tickets}")
-    print(f"Umsatz heute: {format_chf(revenue)}") 
+        today = date.today().isoformat()
+        tickets, revenue = calculate_daily_report(today, folder=test_folder)
+        print(f"Tickets heute: {tickets}")
+        print(f"Umsatz heute: {format_chf(revenue)}") 

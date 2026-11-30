@@ -61,10 +61,11 @@ def main():
 
     while True:
         print("\n=== CinemaDesk ===")
+        pricing.show_cart_status(cart, movies)
         print("1. Tickets buchen")
         print("2. Warenkorb anzeigen")
         print("3. Position entfernen")
-        print("4. Kauf abschliessen")
+        print("4. Kauf abschliessen (Preisuebersicht und Bestaetigung)")
         print("5. Tagesabschluss")
         print("6. Programmverwaltung")
         print("7. Beenden")
@@ -72,6 +73,7 @@ def main():
 
         if choice == "1":
             booking.book_tickets(movies, cart)
+            booking.show_cart(cart, movies)
         elif choice == "2":
             booking.show_cart(cart, movies)
         elif choice == "3":
@@ -85,7 +87,7 @@ def main():
         elif choice == "6":
             catalog.admin_menu(movies)
         elif choice == "7":
-            print("Auf Wiedersehen.")
+            print("Arrivederci")
             break
         else:
             print("Ungueltige Auswahl.")

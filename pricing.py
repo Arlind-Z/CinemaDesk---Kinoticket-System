@@ -219,3 +219,28 @@ def show_price_overview(summary):
     if promo_discount > 0:
         print(f"Promo-Code {promo_code}: - CHF {promo_discount:.2f}")
     print(f"Endbetrag: CHF {total:.2f}")
+
+
+# ---------- Warenkorb-Stand im Hauptmenue ----------
+
+def show_cart_status(cart, movies):
+    """Print tickets per category and current amount of the cart."""
+    if cart == []:
+        print("Warenkorb: leer")
+    else:
+        adults = 0
+        students = 0
+        children = 0
+        for item in cart:
+            if item["category"] == "E":
+                adults = adults + item["quantity"]
+            elif item["category"] == "S":
+                students = students + item["quantity"]
+            elif item["category"] == "K":
+                children = children + item["quantity"]
+
+        pricing_cart = create_pricing_cart(cart, movies)
+        summary = calculate_order_summary(pricing_cart, "")
+        total = summary["total"]
+        print(f"Warenkorb: Erw. {adults} | Stud. {students} | Kind {children}")
+        print(f"Zwischenstand: CHF {total:.2f}")

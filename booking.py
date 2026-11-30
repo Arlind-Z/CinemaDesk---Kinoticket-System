@@ -24,12 +24,12 @@ def show_movies(movies, cart):
 
 
 def find_movie(movies, movie_id):
-   """Sucht eine Vorstellung anhand ihrer ID"""
-   for movie in movies:
-       if movie["id"] == movie_id:
+    """Sucht eine Vorstellung anhand ihrer ID."""
+    for movie in movies:
+        if movie["id"] == movie_id:
             return movie
-   
-   return None 
+
+    return None
 
 
 def select_movie(movies):

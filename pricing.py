@@ -200,3 +200,22 @@ def calculate_category_prices(movie):
                                                     category,
                                                     movie["format"])
     return prices
+
+
+# ---------- Preisuebersicht vor dem Kauf ----------
+
+def show_price_overview(summary):
+    """Print subtotal, discounts and total of the order."""
+    subtotal = summary["subtotal"]
+    group_discount = summary["group_discount"]
+    promo_code = summary["promo_code"]
+    promo_discount = summary["promo_discount"]
+    total = summary["total"]
+
+    print("--- Preisuebersicht ---")
+    print(f"Zwischensumme: CHF {subtotal:.2f}")
+    if group_discount > 0:
+        print(f"Gruppenrabatt: - CHF {group_discount:.2f}")
+    if promo_discount > 0:
+        print(f"Promo-Code {promo_code}: - CHF {promo_discount:.2f}")
+    print(f"Endbetrag: CHF {total:.2f}")

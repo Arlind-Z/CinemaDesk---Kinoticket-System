@@ -14,14 +14,24 @@ def update_sold_seats(cart, movies):
 
 
 def finish_purchase(cart, movies, valid_codes):
-    """Calculate, save the receipt. Return True if it was saved."""
+    """Show cart and prices, ask, save receipt. Return True if saved."""
     if cart == []:
         print("Der Warenkorb ist leer.")
         return False
 
+    booking.show_cart(cart, movies)
     pricing_cart = pricing.create_pricing_cart(cart, movies)
     promo_code = pricing.ask_promo_code(valid_codes)
     summary = pricing.calculate_order_summary(pricing_cart, promo_code)
+    pricing.show_price_overview(summary)
+
+    answer = input("Kauf abschliessen? (j/n): ").strip().lower()
+    while answer != "j" and answer != "n":
+        print("Bitte j oder n eingeben.")
+        answer = input("Kauf abschliessen? (j/n): ").strip().lower()
+    if answer == "n":
+        print("Kauf abgebrochen. Der Warenkorb bleibt erhalten.")
+        return False
 
     booking_number = export.get_next_booking_number()
     filename = export.save_receipt(booking_number, pricing_cart, summary)

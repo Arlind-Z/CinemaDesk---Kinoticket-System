@@ -96,6 +96,14 @@ def get_available_seats(movie, cart):
     return movie["capacity"] - movie["sold"] - reserved
 
 
+def update_sold_seats(cart, movies):
+    """Erhöht die verkauften Plätze nach einem erfolgreichen Kauf. """
+    for item in cart:
+        for movie in movies:
+            if movie["id"] == item["movie_id"]:
+                movie["sold"] += item["quantity"]
+
+
 def show_cart(cart, movies):
     """Zeigt die nummerierten Positionen des Warenkorbs an."""
     if not cart:

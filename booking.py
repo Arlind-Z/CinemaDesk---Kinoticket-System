@@ -1,17 +1,26 @@
+import pricing
+
+
 def show_movies(movies, cart):    
     """Zeigt die übergebenen Vorstellungen in der Konsole an."""
     if not movies:
         print("Keine Vorstellungen vorhanden.")
         return
 
-    for movie in movies:
+    for number, movie in enumerate(movies, start=1):
         available_seats = get_available_seats(movie, cart)
+        prices = pricing.calculate_category_prices(movie)
+       
         print(
-            f"{movie['id']} | {movie['title']} | "
+            f"{number}. {movie['title']} | "
             f"Saal {movie['hall']} | {movie['time']} | "
-            f"{movie['format']} | CHF {movie['base_price']:.2f} | "
-            f"Freie Plätze: {available_seats}"
-        ) 
+            f"{movie['format']} | Freie Plätze: {available_seats} | "
+        )
+        print(
+            f"  Erwachsene (E): CHF {prices['E']:.2f} | "
+            f"Studierende (S): CHF {prices['S']:.2f} | "
+            f"Kinder (K): CHF {prices['K']:.2f}"
+        )
 
 
 def find_movie(movies, movie_id):
@@ -24,21 +33,24 @@ def find_movie(movies, movie_id):
 
 
 def select_movie(movies):
-    """Fragt eine Vorstellungs-ID ab, bis sie gültig ist."""
+    """Fragt eine gültige Auswahlnummer ab."""
     if not movies:
         print("Keine Vorstellungen vorhanden.")
         return None
 
     while True:
-        movie_id = input("Vorstellungs-ID eingeben: ").strip().upper()
-        selected_movie = find_movie(movies, movie_id)
+        try:
+            number = int(input("Vorstellung auswählen (Nummer): ").strip())
+        except ValueError:
+            print("Bitte eine ganze Zahl eingeben.")
+            continue
 
-        if selected_movie is None:
-           print("Vorstellung nicht gefunden. Bitte erneut eingeben.")
-           continue
+        if number < 1 or number > len(movies):
+            print(f"Bitte eine Nummer von 1 bis {len(movies)} eingeben.")
+            continue
 
-        return selected_movie
-    
+        return movies[number - 1]
+
 
 def select_category():
     """Fragt eine gültige Ticketkategorie ab."""
@@ -96,8 +108,22 @@ def get_available_seats(movie, cart):
     return movie["capacity"] - movie["sold"] - reserved
 
 
+def update_sold_seats(cart, movies):
+    """Erhöht die verkauften Plätze nach einem erfolgreichen Kauf. """
+    for item in cart:
+        for movie in movies:
+            if movie["id"] == item["movie_id"]:
+                movie["sold"] += item["quantity"]
+
+
 def show_cart(cart, movies):
     """Zeigt die nummerierten Positionen des Warenkorbs an."""
+    category_names = {
+        "E": "Erwachsene",
+        "S": "Studierende",
+        "K": "Kinder",
+    }
+    
     if not cart:
         print("Der Warenkorb ist leer.")
         return
@@ -105,11 +131,21 @@ def show_cart(cart, movies):
     print("--- Warenkorb ---")
     for position, item in enumerate(cart, start=1):
         movie = find_movie(movies, item["movie_id"])
-        title = movie["title"] if movie is not None else "Unbekannt"
+        title = (
+            movie["title"] if movie is not None else "Unbekannt"
+        )
+        category = item["category"]
+        category_name = category_names[category]
+        prices = pricing.calculate_category_prices(movie)
+        unit_price = prices[category]
+        line_total = round(unit_price * item["quantity"], 2)
+        
         print(
             f"{position}. {item['movie_id']} | {title} | "
-            f"Kategorie: {item['category']} | "
-            f"Anzahl: {item['quantity']}"
+            f"Kategorie: {category_name} ({category}) | "
+            f"Anzahl: {item['quantity']} | "
+            f"Einzelpreis: CHF {unit_price:.2f} | "
+            f"Positionbetrag: CHF {line_total:.2f}"
         )
 
 
@@ -133,10 +169,30 @@ def remove_from_cart(cart):
         cart.pop(position - 1)
         print("Position entfernt.")
         return
-    
+
+
+def select_count(label, max_count):
+    """Fragt eine Anzahl zwischen 0 und max_count ab."""
+    while True:
+        try:
+            count = int(input(f"Anzahl {label}: ").strip())
+        except ValueError:
+            print("Bitte eine ganze Zahl eingeben.")
+            continue
+
+        if count < 0:
+            print("Die Anzahl darf nicht negativ sein.")
+            continue
+
+        if count > max_count:
+            print(f"Es sind nur noch {max_count} Plätze frei.")
+            continue
+
+        return count
+
 
 def book_tickets(movies, cart):
-    """"Fragt Tickets ab und fügt sie zum Warenkorb hinzu."""
+    """"Fragt Tickets je Kategorie ab und ergänzt den Warenkorb."""
     show_movies(movies, cart)
     selected_movie = select_movie(movies)
 
@@ -144,14 +200,31 @@ def book_tickets(movies, cart):
         return
 
     available_seats = get_available_seats(selected_movie, cart)
-    quantity = select_quantity(available_seats)
-
-    if quantity is None:
+    if available_seats < 1:
+        print("Keine freien Plätze vorhanden.")
         return
 
-    category = select_category()
-    add_to_cart(cart, selected_movie["id"], category, quantity)
-    print("Position zum Warenkorb hinzugefügt.")
+    print(f"Freie Plätze: {available_seats}")
+    adults = select_count("Erwachsene", available_seats)
+    students = select_count("Studierende", available_seats - adults)
+    children = select_count(
+        "Kinder", available_seats - adults - students
+    )
+
+    if adults + students + children == 0:
+        print("Keine Tickets gewählt.")
+        return
+
+    if adults > 0:
+        add_to_cart(cart, selected_movie["id"], "E", adults)
+    if students > 0:
+        add_to_cart(cart, selected_movie["id"], "S", students)
+    if children > 0:
+        add_to_cart(cart, selected_movie["id"], "K", children)
+
+    print("Tickets zum Warenkorb hinzugefügt.")
+    show_cart(cart, movies)
+    
 
 
 if __name__ == "__main__":
@@ -181,4 +254,3 @@ if __name__ == "__main__":
     cart = []
 
     book_tickets(example_movies, cart)
-    show_cart(cart, example_movies)  

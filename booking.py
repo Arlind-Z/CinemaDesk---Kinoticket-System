@@ -4,14 +4,14 @@ def show_movies(movies, cart):
         print("Keine Vorstellungen vorhanden.")
         return
 
-    for movie in movies:
+    for number, movie in enumerate(movies, start=1):
         available_seats = get_available_seats(movie, cart)
         print(
-            f"{movie['id']} | {movie['title']} | "
+            f"{number}. {movie['title']} | "
             f"Saal {movie['hall']} | {movie['time']} | "
             f"{movie['format']} | CHF {movie['base_price']:.2f} | "
             f"Freie Plätze: {available_seats}"
-        ) 
+        )
 
 
 def find_movie(movies, movie_id):
@@ -24,21 +24,24 @@ def find_movie(movies, movie_id):
 
 
 def select_movie(movies):
-    """Fragt eine Vorstellungs-ID ab, bis sie gültig ist."""
+    """Fragt eine gültige Auswahlnummer ab."""
     if not movies:
         print("Keine Vorstellungen vorhanden.")
         return None
 
     while True:
-        movie_id = input("Vorstellungs-ID eingeben: ").strip().upper()
-        selected_movie = find_movie(movies, movie_id)
+        try:
+            number = int(input("Vorstellung auswählen (Nummer): ").strip())
+        except ValueError:
+            print("Bitte eine ganze Zahl eingeben.")
+            continue
 
-        if selected_movie is None:
-           print("Vorstellung nicht gefunden. Bitte erneut eingeben.")
-           continue
+        if number < 1 or number > len(movies):
+            print(f"Bitte eine Nummer von 1 bis {len(movies)} eingeben.")
+            continue
 
-        return selected_movie
-    
+        return movies[number - 1]
+
 
 def select_category():
     """Fragt eine gültige Ticketkategorie ab."""

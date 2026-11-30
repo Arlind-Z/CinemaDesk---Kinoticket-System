@@ -1,3 +1,6 @@
+import pricing
+
+
 def show_movies(movies, cart):    
     """Zeigt die übergebenen Vorstellungen in der Konsole an."""
     if not movies:
@@ -6,11 +9,17 @@ def show_movies(movies, cart):
 
     for number, movie in enumerate(movies, start=1):
         available_seats = get_available_seats(movie, cart)
+        prices = pricing.calculate_category_prices(movie)
+       
         print(
             f"{number}. {movie['title']} | "
             f"Saal {movie['hall']} | {movie['time']} | "
-            f"{movie['format']} | CHF {movie['base_price']:.2f} | "
-            f"Freie Plätze: {available_seats}"
+            f"{movie['format']} | Freie Plätze: {available_seats} | "
+        )
+        print(
+            f"  Erwachsene (E): CHF {prices['E']:.2f} | "
+            f"Studierende (S): CHF {prices['S']:.2f} | "
+            f"Kinder (K): CHF {prices['K']:.2f}"
         )
 
 
@@ -127,11 +136,16 @@ def show_cart(cart, movies):
         )
         category = item["category"]
         category_name = category_names[category]
+        prices = pricing.calculate_category_prices(movie)
+        unit_price = prices[category]
+        line_total = round(unit_price * item["quantity"], 2)
         
         print(
             f"{position}. {item['movie_id']} | {title} | "
             f"Kategorie: {category_name} ({category}) | "
-            f"Anzahl: {item['quantity']}"
+            f"Anzahl: {item['quantity']} | "
+            f"Einzelpreis: CHF {unit_price:.2f} | "
+            f"Positionbetrag: CHF {line_total:.2f}"
         )
 
 
@@ -157,7 +171,7 @@ def remove_from_cart(cart):
         return
 
 
-def selcect_count(label, max_count):
+def select_count(label, max_count):
     """Fragt eine Anzahl zwischen 0 und max_count ab."""
     while True:
         try:
@@ -191,9 +205,9 @@ def book_tickets(movies, cart):
         return
 
     print(f"Freie Plätze: {available_seats}")
-    adults = selcect_count("Erwachsene", available_seats)
-    students = selcect_count("Studierende", available_seats - adults)
-    children = selcect_count(
+    adults = select_count("Erwachsene", available_seats)
+    students = select_count("Studierende", available_seats - adults)
+    children = select_count(
         "Kinder", available_seats - adults - students
     )
 

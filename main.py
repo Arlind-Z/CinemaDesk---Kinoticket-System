@@ -5,13 +5,6 @@ import pricing
 
 # ---------- Kauf abschliessen ----------
 
-    """Add the bought tickets to the sold seats of each show."""
-    for item in cart:
-        for movie in movies:
-            if movie["id"] == item["movie_id"]:
-                movie["sold"] = movie["sold"] + item["quantity"]
-
-
 def finish_purchase(cart, movies, valid_codes):
     """Show cart and prices, ask, save receipt. Return True if saved."""
     if cart == []:
@@ -42,14 +35,6 @@ def finish_purchase(cart, movies, valid_codes):
     return True
 
 
-def show_daily_report():
-    """Ask for a date and show tickets and revenue of that day."""
-    selected_date = input("Datum (JJJJ-MM-TT): ").strip()
-    tickets, revenue = export.calculate_daily_report(selected_date)
-    print(f"Tickets: {tickets}")
-    print(f"Umsatz: CHF {revenue:.2f}")
-
-
 # ---------- Hauptprogramm ----------
 
 def main():
@@ -72,17 +57,16 @@ def main():
 
         if choice == "1":
             booking.book_tickets(movies, cart)
-            booking.show_cart(cart, movies)
         elif choice == "2":
             booking.show_cart(cart, movies)
         elif choice == "3":
             booking.remove_from_cart(cart)
         elif choice == "4":
             if finish_purchase(cart, movies, valid_codes):
-                update_sold_seats(cart, movies)
+                booking.update_sold_seats(cart, movies)
                 cart = []
         elif choice == "5":
-            show_daily_report()
+            export.show_daily_report()
         elif choice == "6":
             catalog.admin_menu(movies)
         elif choice == "7":

@@ -18,7 +18,7 @@ def find_receipts(folder):
     return receipts
 
 def show_daily_report():
-    """Fragt  das Kaufdatum und zeigt die Ticketzahl und den Umsatz an diesem Tag an."""
+    """Zeigt Ticketzahl und Umsatz für das gewählte Kaufdatum."""
     selected_date = input("Datum (YYYY-MM-DD): ").strip()
     tickets, revenue = calculate_daily_report(selected_date)
     print(f"Tickets: {tickets}")

@@ -17,11 +17,11 @@ def finish_purchase(cart, movies, valid_codes):
     summary = pricing.calculate_order_summary(pricing_cart, promo_code)
     pricing.show_price_overview(summary)
 
-    answer = input("Kauf abschliessen? (j/n): ").strip().lower()
-    while answer != "j" and answer != "n":
-        print("Bitte j oder n eingeben.")
-        answer = input("Kauf abschliessen? (j/n): ").strip().lower()
-    if answer == "n":
+    answer = input("Kauf abschliessen? (ja/nein): ").strip().lower()
+    while answer != "ja" and answer != "nein":
+        print("Bitte ja oder Nein eingeben.")
+        answer = input("Kauf abschliessen? (ja/nein): ").strip().lower()
+    if answer == "nein":
         print("Kauf abgebrochen. Der Warenkorb bleibt erhalten.")
         return False
 

@@ -5,7 +5,6 @@ import pricing
 
 # ---------- Kauf abschliessen ----------
 
-def update_sold_seats(cart, movies):
     """Add the bought tickets to the sold seats of each show."""
     for item in cart:
         for movie in movies:

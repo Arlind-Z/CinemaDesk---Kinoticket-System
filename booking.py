@@ -27,7 +27,7 @@ def find_movie(movies, movie_id):
    """Sucht eine Vorstellung anhand ihrer ID"""
    for movie in movies:
        if movie["id"] == movie_id:
-           return movie
+            return movie
    
    return None 
 
@@ -145,7 +145,7 @@ def show_cart(cart, movies):
             f"Kategorie: {category_name} ({category}) | "
             f"Anzahl: {item['quantity']} | "
             f"Einzelpreis: CHF {unit_price:.2f} | "
-            f"Positionbetrag: CHF {line_total:.2f}"
+            f"Positionsbetrag: CHF {line_total:.2f}"
         )
 
 
@@ -192,7 +192,7 @@ def select_count(label, max_count):
 
 
 def book_tickets(movies, cart):
-    """"Fragt Tickets je Kategorie ab und ergänzt den Warenkorb."""
+    """Fragt Tickets je Kategorie ab und ergänzt den Warenkorb."""
     show_movies(movies, cart)
     selected_movie = select_movie(movies)
 

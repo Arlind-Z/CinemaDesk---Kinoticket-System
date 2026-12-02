@@ -159,7 +159,7 @@ def remove_from_cart(cart, movies):
 
     while True:
         try:
-            position = int(input("Positionsnummer zum entfernen: "))
+            position = int(input("Positionsnummer zum Entfernen: "))
         except ValueError:
             print("Bitte eine ganze Zahl eingeben.")
             continue

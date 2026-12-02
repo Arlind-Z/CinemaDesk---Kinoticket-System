@@ -4,11 +4,13 @@ import export
 import finish_purchase
 import pricing
 
+
 # ---------- Hauptprogramm ----------
 
 def main():
     """Show the main menu until the user chooses to quit."""
     movies = catalog.load_movies()
+    finish_purchase.add_saved_sales(movies)
     cart = []
     valid_codes = pricing.load_promo_codes(pricing.PROMO_FILE)
 

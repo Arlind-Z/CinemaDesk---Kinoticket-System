@@ -2,6 +2,7 @@ import booking
 import export
 import pricing
 
+
 # ---------- Kauf abschliessen ----------
 
 def finish_purchase(cart, movies, valid_codes):
@@ -32,3 +33,13 @@ def finish_purchase(cart, movies, valid_codes):
 
     print(f"Quittung gespeichert: {filename}")
     return True
+
+
+# ---------- Verkaufte Plaetze nach Neustart ----------
+
+def add_saved_sales(movies):
+    """Add the tickets from saved receipts to the sold seats."""
+    sold_tickets = export.count_sold_tickets()
+    for movie in movies:
+        if movie["id"] in sold_tickets:
+            movie["sold"] = movie["sold"] + sold_tickets[movie["id"]]

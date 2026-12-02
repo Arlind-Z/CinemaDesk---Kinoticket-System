@@ -153,11 +153,11 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 #### US-07: Preis pro Ticket berechnen
 
-**Als** Kunde **möchte ich** automatische Nachlässe nach Kategorie (Kind: −30 %, Student: −15 %) sowie einen Aufpreis für 3D-Vorstellungen (+ CHF 3.00) erhalten, **um** den tarifgerechten Endpreis pro Ticket zu bezahlen.
+**Als** Kunde **möchte ich** automatische Nachlässe nach Kategorie (Kind: −30 %, Student: −15 %) sowie Aufpreise für 3D-Vorstellungen (+ CHF 3.00) erhalten, **um** den tarifgerechten Endpreis pro Ticket zu bezahlen.
 
 **Akzeptanzkriterien** (Basispreis CHF 15.00)
 - Zuerst wird der 3D-Aufpreis addiert, danach der Kategorienrabatt abgezogen.
-- Der Ticketpreis wird auf zwei Dezimalstellen gerundet.
+- Der Ticketpreis wird mit `round(…, 2)` auf zwei Dezimalstellen gerundet.
 
 | Kategorie | 2D | 3D |
 |---|---:|---:|
@@ -166,31 +166,44 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 | Student | CHF 12.75 | CHF 15.30 |
 
 - *Gegeben* ein Basispreis von CHF 0.00, *wenn* ein Kinderticket berechnet wird, *dann* ist der Preis CHF 0.00.
+- Bei der Auswahl der Vorstellung werden die Preise aller drei Kategorien angezeigt.
 
 ---
 
 #### US-08: Gruppenrabatt ab 5 Tickets
-
+ 
 **Als** Gruppe **möchte ich** ab einer Buchung von mindestens 5 Tickets automatisch einen Rabatt von 10 % auf die Zwischensumme erhalten, **um** von Gruppenkonditionen zu profitieren.
-
-**Acceptance criteria**
-- An invoice file is created automatically for every order that contains at least one pizza.
-- The file name follows the pattern `invoice_<NNN>.txt` with a three-digit number, e.g., `invoice_001.txt`.
-- *Given* no invoice file exists yet, *when* an order is completed, *then* the file `invoice_001.txt` is created.
-- *Given* `invoice_001.txt` and `invoice_002.txt` already exist, *when* an order is completed, *then* the file `invoice_003.txt` is created and the existing files remain unchanged.
-- The invoice contains the heading `🍕 PIZZA RP INVOICE`, one line per ordered item (quantity, name, size, item total), all applied discounts, and the line `TOTAL: CHF <amount>`.
-- The amounts in the invoice file are identical to the amounts shown in the order summary (US-07).
-- After saving, the message `✅ Invoice saved as invoice_<NNN>.txt` is displayed.
+ 
+**Akzeptanzkriterien**
+- Die Tickets werden pro Vorstellung gezählt, über alle Kategorien.
+- Ab 5 Tickets derselben Vorstellung gibt es 10 % auf die Zwischensumme dieser Vorstellung.
+- *Gegeben* 5 Kindertickets für eine 3D-Vorstellung (Basispreis CHF 15.00), *dann* ist die Zwischensumme CHF 63.00 und der Gruppenrabatt CHF 6.30.
+- *Gegeben* 3 Erwachsene und 2 Kinder für dieselbe 2D-Vorstellung (Basispreis CHF 15.00), *dann* ist die Zwischensumme CHF 66.00 und der Gruppenrabatt CHF 6.60.
+- *Gegeben* nur 4 Tickets, *dann* gibt es keinen Gruppenrabatt (CHF 0.00).
+- *Gegeben* je 3 Tickets für zwei verschiedene Vorstellungen, *dann* gibt es keinen Gruppenrabatt (CHF 0.00).
+- Vor dem Kauf zeigt die Preisübersicht Zwischensumme, Gruppenrabatt und Endbetrag, z. B. für 2 Erwachsene, 1 Student und 2 Kinder bei „Der König der Löwen“ (2D, CHF 12.00):
+```
+--- Preisuebersicht ---
+Zwischensumme: CHF 51.00
+Gruppenrabatt: - CHF 5.10
+Endbetrag: CHF 45.90
+```
 
 ---
 
 #### US-09: Promo-Code einlösen
-
-**Als** Kunde **möchte ich** an der Kasse einen Promo-Code eingeben können, der gegen eine externe Datei (`promo_codes.txt`) geprüft und vom Gesamtbetrag abgezogen wird.
-
-**Acceptance criteria**
-- *Given* the main menu is displayed, *when* the staff member enters `3`, *then* the message `Goodbye 👋` is displayed and the program ends.
-- All invoices created during the session remain saved after the program has ended.
+ 
+**Als** Kunde **möchte ich** an der Kasse einen Promo-Code eingeben können, der gegen eine externe Datei (`promo_codes.txt`) validiert und vom Gesamtbetrag abgezogen wird.
+ 
+**Akzeptanzkriterien**
+- Gültige Codes stehen in `promo_codes.txt`, ein Code pro Zeile. Leere Zeilen werden übersprungen.
+- Gross- und Kleinschreibung sowie Leerzeichen spielen keine Rolle (`kino10` gilt wie `KINO10`).
+- Pro Kauf gilt ein Promo-Code: 10 % auf den Betrag nach dem Gruppenrabatt.
+- *Gegeben* ein ungültiger Code, *dann* erscheint „Ungueltiger Promo-Code. Bitte erneut eingeben.“ und der Code wird erneut abgefragt.
+- *Gegeben* nur Enter ohne Eingabe, *dann* wird ohne Promo-Code weitergemacht.
+- Fehlt `promo_codes.txt`, stürzt das Programm nicht ab; es gibt dann keine gültigen Codes.
+- *Gegeben* 5 Kindertickets 3D (Basispreis CHF 15.00) und der Code `KINO10`, *dann* gilt: CHF 63.00 − 6.30 (Gruppenrabatt) = CHF 56.70 − 5.67 (Promo-Code) = **CHF 51.03**.
+- Der Promo-Rabatt erscheint in der Preisübersicht, z. B. `Promo-Code KINO10: - CHF 4.59`.
 
 ---
 

@@ -1,6 +1,8 @@
-🎬 CinemaDesk – Kinoticket-Buchungssystem
+# CinemaDesk – Kinoticket-Buchungssystem
 ---
-CinemaDesk ist eine modulare Konsolenanwendung in Python zur Erfassung von Kinoticket-Bestellungen, automatisierten Rabattkalkulation und Belegausstellung für kleine Kinobetriebe.
+CinemaDesk ist ein Kassenprogramm für ein Kino. Es läuft in der Konsole und ist in Python geschrieben. Das Programm zeigt die Vorstellungen an, verkauft Tickets, berechnet den Preis automatisch und speichert für jeden Kauf eine Quittung.
+
+Projektarbeit im Modul **Grundlagen Programmieren**, FHNW, HS26.
 
 ---
 
@@ -11,48 +13,42 @@ An der Kinokasse muss es kurz vor Filmbeginn oft schnell gehen. Das Personal mus
 
 Wenn das manuell geschieht, führt das leicht zu Rechenfehlern, falschen Rabatten und langen Wartezeiten für die Kunden.
 
-###Szenario**
-> 🚧 Describe when and how a user will use your application
+### Szenario
+Eine Familie kommt an die Kinokasse und möchte Tickets für eine Vorstellung kaufen. Der Kassierer sieht im Programm alle Vorstellungen mit freien Plätzen und Preisen. Er gibt die Anzahl Erwachsene, Studierende und Kinder ein. Das Programm berechnet den Preis inklusive aller Rabatte, zeigt eine Preisübersicht und speichert nach der Bestätigung eine Quittung. Am Abend wertet der Kinobetreiber den Tagesumsatz aus. Neue Vorstellungen erfasst der Kinomanager direkt im Programm.
 
-💡 Example: PizzaRP solves the part of the problem where orders and totals are created by letting a user select items from a menu and automatically generating a correct invoice.
-
-### 👤 User Roles
-
-> 🚧 Identify *who* uses your application before writing stories. Writing every story for a generic "user" hides the fact that different people need different things (M. Cohn, *User Stories Applied*, ch. 3 "User Role Modeling"). Name your roles and use them consistently in your stories  .
-
-| Role | Description |
+### 👤 Benutzerrollen
+ 
+| Rolle | Beschreibung |
 |------|-------------|
-| **Customer** | Orders pizzas and wants to know what they have ordered and how much they need to pay. |
-| **Staff member** | Takes orders at the counter and enters them into the console application. |
-| **Owner** | Runs the pizzeria, maintains the menu, and keeps records of all sales. |
+| **Kunde** | Kauft Tickets und möchte den richtigen Preis inklusive Rabatten bezahlen. |
+| **Kassierer** | Bedient das Programm an der Kasse: erfasst Tickets, korrigiert den Warenkorb und schliesst den Kauf ab. |
+| **Kinomitarbeiter / Kinomanager** | Pflegt das Vorstellungsangebot in `movies.txt` und über die Programmverwaltung. |
+| **Kinobetreiber** | Wertet die Verkäufe eines Tages aus (Tickets und Umsatz). |
 
 ### 📖 User Stories
-
-> 🚧 **How to write a good user story**
->
-> - Use the scheme **"As a *&lt;role&gt;*, I want *&lt;capability&gt;*, so that *&lt;benefit&gt;*."**
->   The benefit ("so that …") explains *why* the story is valuable. If you cannot name a benefit, question whether the story is needed.
-> - A story consists of three parts, the "three Cs": the **Card** (the short sentence), the **Conversation** (the details discussed within the team), and the **Confirmation** (the acceptance criteria, which show when the story is done).
-> - Check each story against **INVEST**: **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall, **T**estable.
-> - **Acceptance criteria** must be *specific* and *testable*. Use concrete values (e.g., "CHF 25.00", "two decimal places") and avoid vague words such as "fast", "easy", "correct", or "user-friendly". A good criterion can be turned directly into a test case with an input and an expected output.
-> - Write acceptance criteria either as a **checklist** of observable rules or in the **Given–When–Then** structure:
->   *Given* a starting situation, *when* an action happens, *then* a specific, observable result occurs.
-> - Include at least one criterion for the **normal case** and one for an **edge case or invalid input** (e.g., a quantity of 0, an empty order, a missing file).
->
-> 💡 The stories below are examples for PizzaRP. Replace them with the stories of your own project.
-
-All prices are in Swiss francs (CHF). The examples use the following menu from `menu.txt`:
-
-| No. | Pizza | Size | Unit price |
-|-----|-------|------|-----------:|
-| 1 | Margherita | Medium | CHF 12.50 |
-| 2 | Salami | Large | CHF 15.00 |
-| 3 | Funghi | Small | CHF 9.00 |
-| 4 | Hawaii | Medium | CHF 14.00 |
-| 5 | Diavola | Large | CHF 17.50 |
-
+ 
+Aufbau: **Als** \<Rolle\> **möchte ich** \<Funktion\>, **um / damit** \<Nutzen\>.
+ 
+Alle Preise sind in Schweizer Franken (CHF). Die Beispiele verwenden folgende Preisregeln:
+ 
+| Regel | Wert |
+|---|---|
+| Erwachsene | Basispreis der Vorstellung |
+| 3D-Aufpreis | + CHF 3.00 pro Ticket (wird vor dem Kategorienrabatt addiert) |
+| Kind | − 30 % |
+| Student | − 15 % |
+| Gruppenrabatt | − 10 % auf die Zwischensumme einer Vorstellung ab 5 Tickets |
+| Promo-Code | − 10 % auf den Betrag nach dem Gruppenrabatt (ein Code pro Kauf) |
+| MWST | 8.1 %, im Endbetrag enthalten |
+ 
+Vorstellungen aus `movies.txt`:
+ 
+| ID | Film | Saal | Startzeit | Format | Basispreis |
+|---|---|---:|---|---|---:|
+| V001 | Avatar | 4 | 20:00 | 3D | CHF 18.50 |
+| V002 | Der König der Löwen | 1 | 18:00 | 2D | CHF 12.00 |
+ 
 ---
-
 #### US-01: Show the pizza menu
 
 **As a** customer, **I want** to see a numbered list of all available pizzas with their size and price, **so that** I can decide what to order.
@@ -226,16 +222,34 @@ Each app must meet the following three criteria in order to be accepted (see als
 
 ---
 
-### 1. Interactive App (Console Input)
-
-> 🚧 In this section, document how your project fulfills each criterion.  
----
-The application interacts with the user via the console. Users can:
-- View the pizza menu
-- Select pizzas and quantities
-- See the running total
-- Receive an invoice generated as a file
-
+### 1. Interaktive App (Konsoleneingabe)
+ 
+Das Programm wird über das Hauptmenü in `main.py` bedient. Über dem Menü steht immer der aktuelle Warenkorb mit dem Zwischenstand (bei leerem Warenkorb: `Warenkorb: leer`):
+ 
+```
+=== CinemaDesk ===
+Warenkorb: Erw. 2 | Stud. 1 | Kind 2
+Zwischenstand: CHF 45.90
+1. Tickets buchen
+2. Warenkorb anzeigen
+3. Position entfernen
+4. Kauf abschliessen
+5. Tagesabschluss
+6. Programmverwaltung
+7. Beenden
+Auswahl:
+```
+ 
+| Menüpunkt | Was passiert | Funktion |
+|---|---|---|
+| 1. Tickets buchen | Vorstellung wählen, Anzahl Erwachsene, Studierende und Kinder eingeben | `booking.book_tickets` |
+| 2. Warenkorb anzeigen | alle Positionen mit Einzelpreis und Positionsbetrag | `booking.show_cart` |
+| 3. Position entfernen | eine Position über ihre Nummer löschen | `booking.remove_from_cart` |
+| 4. Kauf abschliessen | Warenkorb, Promo-Code, Preisübersicht, Bestätigung, Quittung | `finish_purchase.finish_purchase` |
+| 5. Tagesabschluss | Tickets und Umsatz eines Datums | `export.show_daily_report` |
+| 6. Programmverwaltung | neue Vorstellung erfassen | `catalog.admin_menu` |
+| 7. Beenden | Programm beenden | – |
+ 
 ---
 
 
@@ -348,13 +362,3 @@ These libraries are part of the Python standard library, so no external installa
 | Student A  | Menu reading (file input) and displaying menu|
 | Student B  | Order logic and data validation              |
 | Student C  | Invoice generation (file output) and slides  |
-
-
-## 🤝 Contributing
-
-> 🚧 This is a template repository for student projects.  
-> 🚧 Do not change this section in your final submission.
-
-- Use this repository as a starting point by importing it into your own GitHub account.  
-- Work only within your own copy — do not push to the original template.  
-- Commit regularly to track your progress.

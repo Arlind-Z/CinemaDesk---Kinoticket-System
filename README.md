@@ -98,16 +98,21 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 ---
 
-#### US-04: Reject invalid input
+#### US-04: Vorstellungen übersichtlich anzeigen
 
-**As a** staff member, **I want** the application to reject invalid input with a clear message and let me try again, **so that** a typing mistake does not crash the program or create a wrong order.
+**Als** Kassierer, **möchte ich** eine nummerierte Liste aller Vorstellungen mit Filmtitel, Saal, Startzeit, Format, Kategoriepreisen und freien Sitzplätzen sehen, **damit** ich Kunden über das Angebot und die Verfügbarkeit informieren kann.
 
-**Acceptance criteria**
-- *Given* the menu has five pizzas, *when* the staff member enters `0`, `6`, `-1`, `abc`, or an empty input as pizza number, *then* the message `⚠️ Invalid choice.` is displayed, nothing is added to the order, and the staff member is asked for a pizza number again.
-- *Given* a valid pizza was selected, *when* the staff member enters `0`, a negative number, a decimal number (e.g., `1.5`), or text (e.g., `two`) as quantity, *then* the message `⚠️ Invalid quantity.` is displayed, the pizza is not added to the order, and the staff member is asked for the quantity again.
-- *Given* the main menu is displayed, *when* the staff member enters anything other than `1`, `2`, or `3`, *then* the message `⚠️ Invalid choice.` is displayed and the main menu is shown again.
-- Input is accepted regardless of surrounding spaces and upper/lower case for the keyword, e.g., ` DONE ` finishes the order just like `done`.
-- In none of the cases above does the program terminate with an error (no Python traceback is shown).
+**Akzeptanzkriterien**
+
+- Die Vorstellungsliste wird automatisch angezeigt, wenn im Hauptmenü `1` („Tickets buchen“) ausgewählt wird.
+- Die Nummerierung beginnt bei 1 und entspricht der Reihenfolge der geladenen Vorstellungen. Die eindeutige Vorstellungs-ID bleibt intern erhalten.
+- Jede Vorstellung zeigt Filmtitel, Saal, Startzeit, Format (`2D` oder `3D`) und freie Sitzplätze.
+- Die Ticketkategorien werden als Erwachsene (E), Studierende (S) und Kinder (K) mit ihren Einzelpreisen angezeigt.
+- Die Preise werden über `pricing.py` berechnet und mit zwei Nachkommastellen in CHF ausgegeben.
+- Die Einzelpreise enthalten den 3D-Zuschlag, falls zutreffend, und den jeweiligen Kategorienrabatt. Gruppenrabatt und Promo-Code werden erst bei der Abrechnung berücksichtigt.
+- *Gegeben* Avatar mit Basispreis CHF 18.50 und Format `3D`, *wenn* die Vorstellung angezeigt wird, *dann* erscheinen die Preise CHF 21.50 für Erwachsene, CHF 18.27 für Studierende und CHF 15.05 für Kinder.
+- *Gegeben* 50 Sitzplätze, 20 verkaufte Tickets und vier Tickets derselben Vorstellung im Warenkorb, *wenn* die Liste angezeigt wird, *dann* erscheinen 26 freie Plätze.
+- Sind keine Vorstellungen vorhanden, erscheint „Keine Vorstellungen vorhanden.“.
 
 ---
 

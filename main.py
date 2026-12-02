@@ -29,7 +29,7 @@ def main():
         elif choice == "2":
             booking.show_cart(cart, movies)
         elif choice == "3":
-            booking.remove_from_cart(cart)
+            booking.remove_from_cart(cart, movies)
         elif choice == "4":
             if finish_purchase.finish_purchase(cart, movies, valid_codes):
                 booking.update_sold_seats(cart, movies)

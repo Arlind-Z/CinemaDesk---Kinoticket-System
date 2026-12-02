@@ -149,15 +149,17 @@ def show_cart(cart, movies):
         )
 
 
-def remove_from_cart(cart):
+def remove_from_cart(cart, movies):
     """Entfernt eine Warenkorbposition über ihre Positionsnummer."""
     if not cart:
         print("Der Warenkorb ist leer.")
         return
 
+    show_cart(cart, movies)
+
     while True:
-        try: 
-            position = int(input("Positionsnummer zum Entfernen: "))
+        try:
+            position = int(input("Positionsnummer zum entfernen: "))
         except ValueError:
             print("Bitte eine ganze Zahl eingeben.")
             continue
@@ -168,6 +170,7 @@ def remove_from_cart(cart):
 
         cart.pop(position - 1)
         print("Position entfernt.")
+        show_cart(cart, movies)
         return
 
 

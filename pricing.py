@@ -101,8 +101,7 @@ def load_promo_codes(filename):
     try:
         with open(filename, "r", encoding="utf-8") as infile:
             for line in infile:
-                code = line.rstrip("\n")
-                code = code.strip()
+                code = line.strip()
                 code = code.upper()
                 if code != "":
                     codes.append(code)
@@ -131,7 +130,7 @@ def ask_promo_code(valid_codes):
     code = input("Promo-Code (Enter = kein Code): ")
     code = code.strip()
     code = code.upper()
-    while code != "" and code not in valid_codes:
+    while code != "" and not is_valid_promo_code(code, valid_codes):
         print("Ungueltiger Promo-Code. Bitte erneut eingeben.")
         code = input("Promo-Code (Enter = kein Code): ")
         code = code.strip()

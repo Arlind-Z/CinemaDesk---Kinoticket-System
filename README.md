@@ -215,6 +215,18 @@ Als **Kunde** möchte ich nach einem erfolgreichen Kauf eine Quittung mit fortla
 
 ---
 
+#### US-11: Enthaltene Mehrwertsteuer ausweisen
+
+Als *Kassierer* möchte ich die im Endbetrag enthaltene MWST auf der Quittung und in der Konsole sehen, damit ich dem Kunden die Zusammensetzung das Betrags erklären kann.
+
+**Akzeptanzkriterien**
+- Das Programm rechnet die enthaltene MWST mit dem Projektsatz von 8,1% aus dem Endbetrag nach Rabatten heraus.
+- Bei einem Endbetrag von CHF 36.00 zeigt das Programm CHF 2.70 enthaltene MWST auf der Quittung und in der Konsole an.
+
+---
+
+#### US-12: Tagesabschluss anzeigen
+*wird noch genau angegeben*
 
 
 **Use cases:**

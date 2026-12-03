@@ -226,7 +226,14 @@ Als *Kassierer* möchte ich die im Endbetrag enthaltene MWST auf der Quittung un
 ---
 
 #### US-12: Tagesabschluss anzeigen
-*wird noch genau angegeben*
+
+Als *Kinobetreiber* möchte ich die Anzahl verkaufter Tickets und den Umsatz für ein ausgewähltes Kaufdatum sehen, damit ich die Tagesverkäufe nachvollziehen kann. 
+
+*Akzeptanzkriterien*
+
+- Das Kaufdatum wird im Format 'JJJJ-MM-TT' eingeben.
+- Das Programm liest die Quittungen im aktuellen Arbeitsordner und summiert die Ticketanzahl und den Umsatz der Belege mit dem gewählten Kaufdatum.
+- Enthalten zwei Belege am gewählten Datum zusammen 5 Tickets und CHF 60.00 Umsatz, zeigt die Konsole genau diese Werte. Belege anderer Tage werden nicht mitgezählt.
 
 
 **Use cases:**

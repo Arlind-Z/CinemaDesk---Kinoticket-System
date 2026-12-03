@@ -203,6 +203,19 @@ Endbetrag: CHF 45.90
 
 ---
 
+#### US-10: Quittung speichern
+
+Als **Kunde** möchte ich nach einem erfolgreichen Kauf eine Quittung mit fortlaufender Buchungsnummer erhalten, damit ich einen Kaufbeleg habe.
+
+**Akzeptanzkriterien**
+- Die Quittung wird als TXT-Datei in dem Ordner gespeichert, aus dem das Programm gestartet wurde.
+- Der Dateiname enthält das Kaufdatum und die Buchungsnummer, zum Beispiel '2026-10-15_Receipt_0001.txt'.
+- Im leeren Ordner beginnt die Nummerierung bei '0001'. Sind bereits Quittungen vorhanden, erhält der nächste erfolgreiche Kauf die höchste gefundene Buchungsnummer plus eins.
+- Die Quittung enthält Ticketkategorien, Mengen, Einzelpreise, Positionsbeträge, gewährte Rabatte und den Gesamtbetrag.
+
+---
+
+
 
 **Use cases:**
 - Show Menu (from `menu.txt`)

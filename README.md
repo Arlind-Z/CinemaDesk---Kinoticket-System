@@ -96,7 +96,7 @@ Vorstellungen aus `movies.txt`:
 
 #### US-04: Vorstellungen übersichtlich anzeigen
 
-**Als** Kassierer, **möchte ich** eine nummerierte Liste aller Vorstellungen mit Filmtitel, Saal, Startzeit, Format, Kategoriepreisen und freien Sitzplätzen sehen, **damit** ich Kunden über das Angebot und die Verfügbarkeit informieren kann.
+**Als** Kassierer **möchte ich** eine nummerierte Liste aller Vorstellungen mit Filmtitel, Saal, Startzeit, Format, Kategoriepreisen und freien Sitzplätzen sehen, **damit** ich Kunden über das Angebot und die Verfügbarkeit informieren kann.
 
 **Akzeptanzkriterien**
 
@@ -112,16 +112,22 @@ Vorstellungen aus `movies.txt`:
 
 ---
 
-#### US-05: See the running subtotal
+#### US-05: Tickets zum Warenkorb hinzufügen
 
-**As a** customer, **I want** to see the current subtotal after each pizza is added, **so that** I can keep track of my spending while ordering.
+**Als** Kassierer **möchte ich** für eine Vorstellung Tickets unterschiedlicher Kategorien und Mengen zum Warenkorb hinzufügen, **damit** ich die Bestellung eines Kunden in einem Buchungsvorgang erfassen kann.
 
-**Acceptance criteria**
-- After each successfully added item, the message `Added! Current subtotal: CHF <amount>` is displayed.
-- The subtotal is the sum of all item totals (unit price × quantity) in the current order, before any discount.
-- The subtotal is displayed with two decimal places.
-- *Given* the order already contains 1x Salami (CHF 15.00), *when* 2x Margherita (CHF 12.50 each) are added, *then* the message `Added! Current subtotal: CHF 40.00` is displayed.
-- An invalid input (see US-04) does not change the subtotal.
+**Akzeptanzkriterien**
+
+- Der Kassierer wählt eine Vorstellung über ihre angezeigte Nummer aus.
+- Danach wird die Anzahl für Erwachsene, Studierende und Kinder einzeln abgefragt. Mehrere Kategorien können gemeinsam gebucht werden.
+- Pro Kategorie sind nur ganze, nicht negative Zahlen erlaubt. Die Anzahl `0` bedeutet, dass keine Tickets dieser Kategorie hinzugefügt werden.
+- Text, leere Eingaben und Dezimalzahlen werden mit „Bitte eine ganze Zahl eingeben.“ abgelehnt und erneut abgefragt.
+- Ungültige Vorstellungsnummern und negative Ticketmengen werden mit einer verständlichen Meldung abgelehnt.
+- Die Gesamtmenge darf die verfügbaren Sitzplätze nicht überschreiten. Bereits im Warenkorb enthaltene Tickets derselben Vorstellung werden berücksichtigt.
+- *Gegeben* 30 freie Plätze, *wenn* zwei Erwachsenentickets und ein Kinderticket gewählt werden, *dann* entstehen zwei Warenkorbpositionen mit insgesamt drei Tickets. Für weitere Buchungen bleiben 27 Plätze verfügbar.
+- *Gegeben* eine ausverkaufte Vorstellung, *wenn* sie ausgewählt wird, *dann* erscheint „Keine freien Plätze vorhanden.“ und der Warenkorb bleibt unverändert.
+- Werden für alle drei Kategorien `0` Tickets eingegeben, erscheint „Keine Tickets gewählt.“ und der Warenkorb bleibt unverändert.
+- Nach einer erfolgreichen Buchung erscheint „Tickets zum Warenkorb hinzugefügt.“ und der aktuelle Warenkorb wird angezeigt.
 
 ---
 

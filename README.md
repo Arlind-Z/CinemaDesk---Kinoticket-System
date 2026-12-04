@@ -96,7 +96,7 @@ Vorstellungen aus `movies.txt`:
 
 #### US-04: Vorstellungen übersichtlich anzeigen
 
-**Als** Kassierer, **möchte ich** eine nummerierte Liste aller Vorstellungen mit Filmtitel, Saal, Startzeit, Format, Kategoriepreisen und freien Sitzplätzen sehen, **damit** ich Kunden über das Angebot und die Verfügbarkeit informieren kann.
+**Als** Kassierer **möchte ich** eine nummerierte Liste aller Vorstellungen mit Filmtitel, Saal, Startzeit, Format, Kategoriepreisen und freien Sitzplätzen sehen, **damit** ich Kunden über das Angebot und die Verfügbarkeit informieren kann.
 
 **Akzeptanzkriterien**
 
@@ -112,38 +112,41 @@ Vorstellungen aus `movies.txt`:
 
 ---
 
-#### US-05: See the running subtotal
+#### US-05: Tickets zum Warenkorb hinzufügen
 
-**As a** customer, **I want** to see the current subtotal after each pizza is added, **so that** I can keep track of my spending while ordering.
+**Als** Kassierer **möchte ich** für eine Vorstellung Tickets unterschiedlicher Kategorien und Mengen zum Warenkorb hinzufügen, **damit** ich die Bestellung eines Kunden in einem Buchungsvorgang erfassen kann.
 
-**Acceptance criteria**
-- After each successfully added item, the message `Added! Current subtotal: CHF <amount>` is displayed.
-- The subtotal is the sum of all item totals (unit price × quantity) in the current order, before any discount.
-- The subtotal is displayed with two decimal places.
-- *Given* the order already contains 1x Salami (CHF 15.00), *when* 2x Margherita (CHF 12.50 each) are added, *then* the message `Added! Current subtotal: CHF 40.00` is displayed.
-- An invalid input (see US-04) does not change the subtotal.
+**Akzeptanzkriterien**
+
+- Der Kassierer wählt eine Vorstellung über ihre angezeigte Nummer aus.
+- Danach wird die Anzahl für Erwachsene, Studierende und Kinder einzeln abgefragt. Mehrere Kategorien können gemeinsam gebucht werden.
+- Pro Kategorie sind nur ganze, nicht negative Zahlen erlaubt. Die Anzahl `0` bedeutet, dass keine Tickets dieser Kategorie hinzugefügt werden.
+- Text, leere Eingaben und Dezimalzahlen werden mit „Bitte eine ganze Zahl eingeben.“ abgelehnt und erneut abgefragt.
+- Ungültige Vorstellungsnummern und negative Ticketmengen werden mit einer verständlichen Meldung abgelehnt.
+- Die Gesamtmenge darf die verfügbaren Sitzplätze nicht überschreiten. Bereits im Warenkorb enthaltene Tickets derselben Vorstellung werden berücksichtigt.
+- *Gegeben* 30 freie Plätze, *wenn* zwei Erwachsenentickets und ein Kinderticket gewählt werden, *dann* entstehen zwei Warenkorbpositionen mit insgesamt drei Tickets. Für weitere Buchungen bleiben 27 Plätze verfügbar.
+- *Gegeben* eine ausverkaufte Vorstellung, *wenn* sie ausgewählt wird, *dann* erscheint „Keine freien Plätze vorhanden.“ und der Warenkorb bleibt unverändert.
+- Werden für alle drei Kategorien `0` Tickets eingegeben, erscheint „Keine Tickets gewählt.“ und der Warenkorb bleibt unverändert.
+- Nach einer erfolgreichen Buchung erscheint „Tickets zum Warenkorb hinzugefügt.“ und der aktuelle Warenkorb wird angezeigt.
 
 ---
 
-#### US-06: Apply discounts automatically
+#### US-06: Warenkorb prüfen und Positionen entfernen
 
-**As an** owner, **I want** the pizzeria's discounts to be applied automatically, **so that** every customer receives the same discounts and staff do not make calculation mistakes.
+**Als** Kassierer **möchte ich** den aktuellen Warenkorb einsehen und einzelne Positionen entfernen können, **damit** ich Fehlbuchungen vor dem Kaufabschluss korrigieren kann.
 
-**Acceptance criteria**
-- **Rule 1 – Free pizza:** If an order contains **more than 3** pizzas in total (sum of all quantities), the cheapest pizza (one piece) is free.
-- **Rule 2 – 10 % discount:** If the amount after Rule 1 is **CHF 50.00 or more**, a discount of 10 % is deducted from that amount.
-- Rule 1 is always applied before Rule 2.
-- Each applied discount is listed with its name and amount, e.g., `Free pizza: Funghi (-CHF 9.00)` or `10% discount (-CHF 5.25)`.
-- The final total is displayed with two decimal places.
+**Akzeptanzkriterien**
 
-| Given this order | Subtotal | Discount(s) applied | Then the total is |
-|------------------|---------:|---------------------|------------------:|
-| 2x Margherita | 25.00 | none | **CHF 25.00** |
-| 1x Margherita, 1x Salami, 1x Funghi, 1x Hawaii (4 pizzas) | 50.50 | Free pizza: Funghi (-9.00) → 41.50 is below 50.00, so no 10 % | **CHF 41.50** |
-| 3x Diavola (3 pizzas) | 52.50 | 10% discount (-5.25) | **CHF 47.25** |
-| 1x Salami, 2x Diavola (exactly CHF 50.00) | 50.00 | 10% discount (-5.00) | **CHF 45.00** |
-| 2x Diavola, 1x Hawaii (CHF 49.00) | 49.00 | none | **CHF 49.00** |
-| 4x Diavola, 1x Funghi (5 pizzas) | 79.00 | Free pizza: Funghi (-9.00) → 70.00; 10% discount (-7.00) | **CHF 63.00** |
+- Der Warenkorb kann über Menüpunkt `2` („Warenkorb anzeigen“) aufgerufen werden und wird vor dem Kaufabschluss angezeigt.
+- Jede Position zeigt eine fortlaufende Nummer, Vorstellungs-ID, Filmtitel, ausgeschriebene Kategorie mit Kürzel, Ticketanzahl, Einzelpreis und Positionsbetrag.
+- Einzelpreise und Positionsbeträge werden mit zwei Nachkommastellen in CHF angezeigt. Der Positionsbetrag entspricht Einzelpreis × Ticketanzahl, vor Gruppenrabatt und Promo-Code.
+- Über Menüpunkt `3` („Position entfernen“) wird zuerst der aktuelle Warenkorb angezeigt und danach eine Positionsnummer abgefragt.
+- Beim Entfernen werden sämtliche Tickets der ausgewählten Position aus dem Warenkorb gelöscht.
+- Text, leere Eingaben, Dezimalzahlen und nicht vorhandene Positionsnummern werden abgelehnt. Die Eingabe wird erneut abgefragt.
+- Nach dem Entfernen wird der aktualisierte Warenkorb angezeigt. Die verbleibenden Positionen werden ab `1` neu nummeriert.
+- *Gegeben* drei Positionen für Erwachsene, Studierende und Kinder, *wenn* Position `2` entfernt wird, *dann* bleiben die Erwachsenen- und Kinderposition mit den neuen Nummern `1` und `2` erhalten.
+- Entfernte Tickets belegen keine Plätze mehr im Warenkorb und stehen für weitere Buchungen wieder zur Verfügung.
+- Bei einem leeren Warenkorb erscheint „Der Warenkorb ist leer.“. Dies gilt auch nach dem Entfernen der letzten Position.
 
 ---
 

@@ -1,5 +1,5 @@
 # CinemaDesk – Kinoticket-Buchungssystem
----
+
 CinemaDesk ist ein Kassenprogramm für ein Kino. Es läuft in der Konsole und ist in Python geschrieben. Das Programm zeigt die Vorstellungen an, verkauft Tickets, berechnet den Preis automatisch und speichert für jeden Kauf eine Quittung.
 
 Projektarbeit im Modul **Grundlagen Programmieren**, FHNW, HS26.
@@ -47,8 +47,12 @@ Vorstellungen aus `movies.txt`:
 |---|---|---:|---|---|---:|
 | V001 | Avatar | 4 | 20:00 | 3D | CHF 18.50 |
 | V002 | Der König der Löwen | 1 | 18:00 | 2D | CHF 12.00 |
+| V003 | Interstellar | 2 | 19:30 | 2D | CHF 15.00 |
+| V004 | Inception | 3 | 21:00 | 2D | CHF 14.00 |
+| V005 | Avatar 2 | 5 | 20:30 | 3D | CHF 18.50 |
  
 ---
+
 #### US-01: Show the pizza menu
 
 **As a** customer, **I want** to see a numbered list of all available pizzas with their size and price, **so that** I can decide what to order.
@@ -238,22 +242,15 @@ Als *Kinobetreiber* möchte ich die Anzahl verkaufter Tickets und den Umsatz fü
 - Das Programm liest die Quittungen im aktuellen Arbeitsordner und summiert die Ticketanzahl und den Umsatz der Belege mit dem gewählten Kaufdatum.
 - Enthalten zwei Belege am gewählten Datum zusammen 5 Tickets und CHF 60.00 Umsatz, zeigt die Konsole genau diese Werte. Belege anderer Tage werden nicht mitgezählt.
 
-
-**Use cases:**
-- Show Menu (from `menu.txt`)
-- Create Order (choose pizzas)
-- Show Current Order and Total
-- Print Invoice (to `invoice_xxx.txt`)
-
 ---
 
-## ✅ Project Requirements
+## ✅ Projektanforderungen
 
-Each app must meet the following three criteria in order to be accepted (see also the official project guidelines PDF on Moodle):
+Die Anwendung erfüllt die drei Pflichtkriterien der Projektrichtlinien:
 
-1. Interactive app (console input)
-2. Data validation (input checking)
-3. File processing (read/write)
+1. Interaktive App (Eingaben über die Konsole)
+2. Datenvalidierung (Eingaben auf Datentyp und Format prüfen)
+3. Dateiverarbeitung (Daten aus Dateien lesen und in Dateien schreiben)
 
 ---
 
@@ -287,113 +284,136 @@ Auswahl:
  
 ---
 
+### 2. Datenvalidierung
 
-### 2. Data Validation
+Ungültige Eingaben führen nicht zum Absturz. Das Programm meldet den Fehler und fragt erneut oder bricht den Schritt ab.
 
-The application validates all user input to ensure data integrity and a smooth user experience. This is implemented in `main-invoice.py` as follows:
-
-- **Menu selection:** When the user enters a pizza number, the program checks if the input is a digit and within the valid menu range:
-	```python
-	if not choice.isdigit() or not (1 <= int(choice) <= len(menu)):
-			print("⚠️ Invalid choice.")
-			continue
-	```
-	This ensures only valid menu items can be ordered.
-
-- **Quantity input:** After a pizza is selected, the program asks for the quantity until a whole number of at least 1 is entered:
-	```python
-	if not quantity.isdigit() or int(quantity) < 1:
-			print("⚠️ Invalid quantity.")
-			continue
-	```
-	This rejects `0`, negative numbers, decimal numbers, and text.
-
-- **Menu file validation:** When reading the menu file, the program checks for valid price values and skips invalid lines:
-	```python
-	try:
-			menu.append({"name": name, "size": size, "price": float(price)})
-	except ValueError:
-			print(f"⚠️ Skipping invalid line: {line.strip()}")
-	```
-
-- **Main menu options:** The main menu checks for valid options and handles invalid choices gracefully:
-	```python
-	else:
-			print("⚠️ Invalid choice.")
-	```
-
-These checks prevent crashes and guide the user to provide correct input, matching the validation requirements described in the project guidelines.
+| Eingabe | Prüfung | Modul |
+|---|---|---|
+| Menüauswahl | nur 1 bis 7, sonst „Ungueltige Auswahl.“ | `main.py` |
+| Vorstellung | ganze Zahl von 1 bis zur Anzahl Vorstellungen | `booking.py` |
+| Anzahl Tickets | ganze Zahl, nicht negativ, nicht mehr als freie Plätze; bei 0 Tickets „Keine Tickets gewählt.“ | `booking.py` |
+| Positionsnummer | ganze Zahl einer vorhandenen Position | `booking.py` |
+| Promo-Code | nur Codes aus `promo_codes.txt` oder Enter für keinen Code | `pricing.py` |
+| Kaufbestätigung | nur „ja“ oder „nein“ | `finish_purchase.py` |
+| Kauf mit leerem Warenkorb | Meldung „Der Warenkorb ist leer.“, nichts wird gespeichert | `finish_purchase.py` |
+| Zeilen in `movies.txt` | fehlerhafte oder unvollständige Zeilen werden mit Zeilennummer gemeldet und übersprungen, z. B. falsche Feldanzahl, Uhrzeit nicht im Format HH:MM, Saal nicht 1 bis 5, falsches Format für den Saal (Säle 1–3 nur 2D, Säle 4–5 nur 3D), nicht genau 50 Sitzplätze | `catalog.py` |
+| Neue Vorstellung | dieselben Prüfungen wie beim Laden; eine ID darf nur einmal vorkommen | `catalog.py` |
+| Datum im Tagesabschluss | wird nicht auf das Format geprüft; ein ungültiges Datum ergibt 0 Tickets und CHF 0.00 | `export.py` |
 
 ---
 
----
+### 3. Dateiverarbeitung
 
+| Datei | Lesen / Schreiben | Modul | Inhalt |
+|---|---|---|---|
+| `movies.txt` | lesen, neue Zeilen anhängen | `catalog.py` | eine Vorstellung pro Zeile |
+| `promo_codes.txt` | lesen | `pricing.py` | ein gültiger Promo-Code pro Zeile |
+| `JJJJ-MM-TT_Receipt_NNNN.txt` | schreiben und lesen | `export.py` | eine Quittung pro Kauf |
 
-### 3. File Processing
-
-The application reads and writes data using files:
-
-- **Input file:** `menu.txt` — Contains the pizza menu, one item per line in the format `PizzaName;Size;Price`.
-	- Example:
-		```
-		Margherita;Medium;12.50
-		Salami;Large;15.00
-		Funghi;Small;9.00
-		```
-	- The application reads this file at startup to display available pizzas.
-
-- **Output file:** `invoice_001.txt` (and similar) — Generated when an order is completed. Contains a summary of the order, including items, quantities, prices, discounts, and totals.
-	- Example:
-		```
-		🍕 PIZZA RP INVOICE
-		---------------------
-		3x Diavola (Large) - CHF 52.50
-		---------------------
-		Discount: 10% discount (-CHF 5.25)
-		TOTAL: CHF 47.25
-		```
-		- The output file serves as a record for both the user and the pizzeria, ensuring accuracy and transparency.
-
-## ⚙️ Implementation
-
-### Technology
-- Python 3.x
-- Environment: GitHub Codespaces
-- No external libraries
-
-### 📂 Repository Structure
-```text
-PizzaRP/
-├── main.py             # main program logic (console application)
-├── menu.txt            # pizza menu (input data file)
-├── invoice_001.txt     # example of a generated invoice (output file)
-├── docs/               # optional screenshots or project documentation
-└── README.md           # project description and milestones
+**`movies.txt`**: eine Vorstellung pro Zeile, Felder mit `;` getrennt (ID; Titel; Saal; Startzeit; Format; Basispreis; Sitzplätze; bereits verkauft). Alle Vorstellungen stehen in der Tabelle unter „User Stories“.
+```
+V001;Avatar;4;20:00;3D;18.50;50;20
 ```
 
-### How to Run
-> 🚧 Adjust if needed.
-1. Open the repository in **GitHub Codespaces**
-2. Open the **Terminal**
-3. Run:
+**`promo_codes.txt`**
+```
+KINO10
+WINTER10
+```
+
+**Quittung**, z. B. `2026-12-02_Receipt_0001.txt`:
+```
+CinemaDesk - Quittung
+Buchungsnummer: 0001
+Kaufdatum: 2026-12-02
+
+V002 |  2 x Erwachsener à CHF 12.00 = CHF 24.00
+V002 |  1 x Student à CHF 10.20 = CHF 10.20
+ Studentenrabatt: 15% bereits enthalten
+V002 |  2 x Kind à CHF 8.40 = CHF 16.80
+ Kinderrabatt: 30% bereits enthalten
+
+Anzahl Tickets: 5
+Zwischensumme: CHF 51.00
+Gruppenrabatt: -CHF 5.10
+Promo-Rabatt: - CHF 4.59
+Gesamtbetrag: CHF 41.31
+Enthaltene MWST 8.1%: CHF 3.10
+```
+
+Die Quittungen werden auch gelesen:
+- ihre Dateinamen für die nächste Buchungsnummer
+- ihr Inhalt für den Tagesabschluss (Kaufdatum, Anzahl Tickets, Gesamtbetrag)
+- beim Programmstart, damit die verkauften Plätze nach einem Neustart stimmen (`finish_purchase.add_saved_sales`)
+
+Fehlt eine Datei, stürzt das Programm nicht ab: Ohne `movies.txt` erscheint eine Meldung und es gibt keine Vorstellungen, ohne `promo_codes.txt` gibt es keine gültigen Codes. Kann eine Quittung nicht gespeichert werden, bleibt der Warenkorb erhalten.
+
+---
+
+## ⚙️ Umsetzung
+
+### Technologie
+- Python 3, entwickelt in VS Code bzw. GitHub Codespaces
+- keine externen Bibliotheken, nur Module der Python-Standardbibliothek:
+	- `datetime`: Uhrzeit der Vorstellungen prüfen (`catalog.py`), Kaufdatum der Quittung (`export.py`)
+	- `pathlib`: Pfad zu `movies.txt` (`catalog.py`), Quittungen finden und speichern (`export.py`)
+	- `math.isfinite`: Basispreis prüfen (`catalog.py`)
+	- `tempfile`: temporärer Ordner für den Quittungstest (`test_export.py`)
+
+### 📂 Projektstruktur
+```text
+CinemaDesk---Kinoticket-System/
+├── main.py              # Hauptmenü, startet das Programm
+├── catalog.py           # Vorstellungen laden, prüfen und erfassen (US-01 bis US-03)
+├── booking.py           # Vorstellungen anzeigen, Warenkorb (US-04 bis US-06)
+├── pricing.py           # Ticketpreis, Gruppenrabatt, Promo-Code (US-07 bis US-09)
+├── finish_purchase.py   # Kaufabschluss, verkaufte Plätze nach Neustart
+├── export.py            # Quittung, MWST, Tagesabschluss (US-10 bis US-12)
+├── movies.txt           # Vorstellungen (Eingabe- und Ausgabedatei)
+├── promo_codes.txt      # gültige Promo-Codes (Eingabedatei)
+├── test_pricing.py      # Tests zu pricing.py
+├── test_booking.py      # Tests zu booking.py
+├── test_export.py       # Tests zu export.py
+├── .gitignore           # schliesst u. a. Quittungsdateien vom Upload aus
+└── README.md            # Projektdokumentation und User Stories
+```
+
+### ▶️ How to Run
+1. Repository klonen oder in **GitHub Codespaces** öffnen.
+2. Im Projektordner ein **Terminal** öffnen.
+3. Programm starten:
+	- Windows: `py main.py`
+	- macOS, Linux, Codespaces: `python3 main.py`
+4. Beispiel für einen Kauf:
+	- `1` → Vorstellung `2` → Anzahl Erwachsene `2`, Studierende `1`, Kinder `2`
+	- `4` → Promo-Code eingeben (z. B. `KINO10`) oder nur Enter → Preisübersicht → `ja`
+	- Die Quittung wird im Projektordner gespeichert.
+5. Tests ausführen (Windows `py`, sonst `python3`):
 	```bash
-	python3 main.py
+	python3 test_pricing.py
+	python3 test_booking.py
+	python3 test_export.py
 	```
+ 
+---
 
-### Libraries Used
+## 👥 Team und Beiträge
 
-- `os`: Used for file and path operations, such as checking if the menu file exists and creating new files.
-- `glob`: Used to find all invoice files matching a pattern (e.g., `invoice_*.txt`) to determine the next invoice number.
+| Name | Module und Dateien | User Stories |
+|------------|----------------------------------------------|---|
+| Armend Selmani | `catalog.py`, `movies.txt` | US-01 bis US-03 |
+| Samet Durak | `booking.py`, `test_booking.py` | US-04 bis US-06 |
+| Arlind Ziberi | `pricing.py`, `test_pricing.py`, `promo_codes.txt`, `main.py`, `finish_purchase.py` | US-07 bis US-09, Hauptmenü, Kaufabschluss |
+| Hasan Gashi | `export.py`, `test_export.py` | US-10 bis US-12 |
 
-These libraries are part of the Python standard library, so no external installation is required. They were chosen for their simplicity and effectiveness in handling file management tasks in a console application.
+Die einzelnen Beiträge sind in den Commits und Pull Requests auf GitHub nachvollziehbar.
 
+---
 
-## 👥 Team & Contributions
+## 📚 Quellen und Hilfsmittel
 
-> 🚧 Fill in the names of all team members and describe their individual contributions below. Each student should be responsible for at least one part of the project.
-
-| Name       | Contribution                                 |
-|------------|----------------------------------------------|
-| Student A  | Menu reading (file input) and displaying menu|
-| Student B  | Order logic and data validation              |
-| Student C  | Invoice generation (file output) and slides  |
+- [PizzaRP-Referenzprojekt](https://github.com/Python-Foundations-Programming/PizzaRP-Pizzeria-Reference-Project): Vorlage für den Aufbau dieser Dokumentation
+- Unterrichtsfolien und Notebooks Grundlagen Programmieren
+- Projektrichtlinien HS26, Bewertungsraster, Designempfehlungen und PEP-8-Kurzleitfaden des Moduls
+- Ergänzend wurde KI-Unterstützung bei beim Debugging sowie bei Erklärungen von Codes und der Strukturierung der Dokumentation genutzt.

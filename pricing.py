@@ -242,4 +242,4 @@ def show_cart_status(cart, movies):
         summary = calculate_order_summary(pricing_cart, "")
         total = summary["total"]
         print(f"Warenkorb: Erw. {adults} | Stud. {students} | Kind {children}")
-        print(f"Zwischenstand: CHF {total:.2f}")
+        print(f"Zwischenstand inkl. Gruppenrabatt: CHF {total:.2f}")
